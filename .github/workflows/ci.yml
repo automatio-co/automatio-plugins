@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        plugin: [directus]
+        plugin: [directus, datocms, grist]
     defaults:
       run:
         working-directory: ${{ matrix.plugin }}
@@ -24,3 +24,9 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run validate --if-present
+      - name: The shared panel
+        if: matrix.plugin == 'datocms'
+        run: node --test ../panel/test/*.test.ts
+      - name: The published widget is the one built from this source
+        if: matrix.plugin == 'grist'
+        run: git diff --exit-code ../docs

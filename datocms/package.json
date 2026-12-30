@@ -1,0 +1,39 @@
+{
+  "name": "datocms-plugin-automatio",
+  "version": "1.0.0",
+  "description": "Give a web task to an Automatio agent from the record sidebar, search the web or read a page, and write the answer into a field.",
+  "keywords": ["datocms", "datocms-plugin", "ai", "agent", "research", "web-search", "automatio"],
+  "license": "MIT",
+  "author": "Automatio <support@automatio.ai> (https://automatio.ai)",
+  "homepage": "https://github.com/automatio-co/automatio-plugins/tree/main/datocms#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/automatio-co/automatio-plugins.git", "directory": "datocms" },
+  "bugs": "https://github.com/automatio-co/automatio-plugins/issues",
+  "type": "module",
+  "files": ["dist", "docs"],
+  "datoCmsPlugin": {
+    "title": "Automatio",
+    "coverImage": "docs/cover.png",
+    "previewImage": "docs/preview.png",
+    "entryPoint": "dist/index.html",
+    "permissions": []
+  },
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "build": "vite build",
+    "prepublishOnly": "npm run check && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.4.0",
+    "datocms-plugin-sdk": "^3.1.0",
+    "datocms-react-ui": "^3.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.0",
+    "vite": "^8.4.6"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "automatio-grist-widget",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Grist custom widget: an Automatio agent answers a question about the selected row and the answer goes into a column.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "build": "esbuild src/main.ts --bundle --minify --format=iife --target=es2022 --outfile=../docs/grist/widget.js"
+  },
+  "devDependencies": { "@types/node": "^24", "esbuild": "^0.28.0", "typescript": "^5.9.0" }
+}
