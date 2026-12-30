@@ -1,0 +1,27 @@
+{
+  "tables": [
+    {
+      "name": "products", "min_role_read": 100, "min_role_write": 100,
+      "fields": [
+        { "name": "name", "label": "Name", "type": "String", "required": true, "attributes": {} },
+        { "name": "description", "label": "Description", "type": "String", "required": false, "attributes": {} },
+        { "name": "saves", "label": "Saves", "type": "Integer", "required": false, "attributes": {} }
+      ]
+    }
+  ],
+  "views": [], "pages": [], "plugins": [], "roles": [], "library": [],
+  "triggers": [
+    {
+      "name": "describe", "action": "automatio_task", "when_trigger": "Insert", "table_name": "products", "min_role": 1,
+      "configuration": { "goal": "Describe the product {{ name }}", "answer_field": "description", "wait_minutes": 5 }
+    },
+    {
+      "name": "count_saves", "action": "run_js_code", "when_trigger": "Update", "table_name": "products", "min_role": 1,
+      "configuration": { "code": "await table.updateRow({ saves: (row.saves || 0) + 1 }, row.id, undefined, true)", "run_where": "Server" }
+    },
+    {
+      "name": "find", "action": "run_js_code", "when_trigger": "API call", "min_role": 100,
+      "configuration": { "code": "return await automatio_search('mugs')", "run_where": "Server" }
+    }
+  ]
+}

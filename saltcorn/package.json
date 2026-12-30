@@ -1,0 +1,20 @@
+{
+  "name": "saltcorn-automatio",
+  "version": "1.0.0",
+  "description": "Automatio for Saltcorn: an AI agent looks things up on the web and writes the answer into a field of a row.",
+  "keywords": ["saltcorn", "saltcorn-plugin", "ai", "agent", "research", "web-search", "automatio"],
+  "license": "MIT",
+  "author": "Automatio <support@automatio.ai> (https://automatio.ai)",
+  "homepage": "https://github.com/automatio-co/automatio-plugins/tree/main/saltcorn#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/automatio-co/automatio-plugins.git", "directory": "saltcorn" },
+  "bugs": "https://github.com/automatio-co/automatio-plugins/issues",
+  "main": "dist/index.js",
+  "files": ["dist"],
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=cjs --target=node18 --external:@saltcorn/* --outfile=dist/index.js",
+    "test": "npm run build && node --test test/*.test.ts"
+  },
+  "peerDependencies": { "@saltcorn/data": ">=1.0.0" },
+  "devDependencies": { "@types/node": "^24", "esbuild": "^0.28.0", "typescript": "^5.9.0" }
+}

@@ -1,0 +1,50 @@
+name: Saltcorn, for real
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["saltcorn/**", ".github/workflows/saltcorn.yml"]
+permissions:
+  contents: read
+jobs:
+  plugin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SQLITE_FILEPATH: /tmp/saltcorn.sqlite
+      SALTCORN_SESSION_SECRET: test
+      SALTCORN_FILE_STORE: /tmp/saltcorn-files
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - name: Check, test, build and pack the plugin
+        working-directory: saltcorn
+        run: |
+          npm ci --legacy-peer-deps --no-audit --no-fund
+          npm run check
+          npm test
+          npm pack --pack-destination "$RUNNER_TEMP"
+          mkdir "$RUNNER_TEMP/plugin" && tar xzf "$RUNNER_TEMP"/saltcorn-automatio-*.tgz -C "$RUNNER_TEMP/plugin"
+      - uses: actions/upload-artifact@v4
+        with: { name: package, path: "${{ runner.temp }}/*.tgz" }
+      - name: A fresh Saltcorn with the packed plugin
+        run: |
+          npm install -g @saltcorn/cli@1.6.4 --no-audit --no-fund
+          mkdir -p "$SALTCORN_FILE_STORE"
+          saltcorn reset-schema -f
+          saltcorn create-user -a -e admin@example.com -p 'Supersecret12!'
+          saltcorn install-plugin -d "$RUNNER_TEMP/plugin/package"
+          saltcorn install-pack -f saltcorn/e2e/pack.json
+          NODE_OPTIONS="--import $GITHUB_WORKSPACE/saltcorn/e2e/stand-in.mjs" nohup saltcorn serve -p 3000 > "$RUNNER_TEMP/server.log" 2>&1 &
+          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:3000/auth/login && break; sleep 2; done
+      - name: Use it
+        run: |
+          mkdir e2e && cp saltcorn/e2e/run.mjs e2e/ && cd e2e
+          npm init -y > /dev/null && npm i playwright && npx playwright install --with-deps chromium-headless-shell
+          node run.mjs
+      - if: failure()
+        run: tail -120 "$RUNNER_TEMP/server.log"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: picture, path: e2e/saltcorn.png }
