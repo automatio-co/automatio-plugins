@@ -6,7 +6,10 @@ Plugins that bring [Automatio](https://automatio.ai) into content systems, shop 
 |---|---|---|
 | [Directus](directus) | `@automatio-ai/directus-extension-automatio` | A Flow operation: run a task, search the web, read a page, take a screenshot |
 | [Grist](grist) | https://automatio-co.github.io/automatio-plugins/grist/ | A custom widget: an agent answers a question about the selected row |
-| [DatoCMS](datocms) | not published yet | A record sidebar: run a task, search or read a page, and write the answer into a field |
+| [Medusa](medusa) | `@automatio-ai/medusa-plugin-automatio` | A widget on the product page: an agent looks a product up and drafts its description |
+| [Payload](payload) | `@automatio-ai/payload-plugin-automatio` | A panel in a document's sidebar: an agent drafts text for its fields |
+| [Convex](convex) | `@automatio-ai/convex` | A component: start tasks from a mutation, read progress and result as a live query |
+| [DatoCMS](datocms) | `datocms-plugin-automatio` (early version) | A record sidebar: run a task, search or read a page, and write the answer into a field |
 
 Every plugin needs an Automatio account (free to start, 1,000 credits, no card) and an [API key](https://automatio.ai/integrations?tab=api-keys). Calls use credits of that account.
 

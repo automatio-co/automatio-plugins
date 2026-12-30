@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        plugin: [directus, datocms, grist]
+        plugin: [directus, datocms, grist, convex]
     defaults:
       run:
         working-directory: ${{ matrix.plugin }}

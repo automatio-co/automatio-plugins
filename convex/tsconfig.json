@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "strict": true, "target": "ESNext", "lib": ["ES2023", "DOM", "DOM.Iterable"], "module": "ESNext", "moduleResolution": "Bundler",
+    "types": ["node"], "isolatedModules": true, "declaration": true, "rootDir": "./src", "outDir": "./dist",
+    "verbatimModuleSyntax": true, "skipLibCheck": true
+  },
+  "include": ["./src/**/*"]
+}

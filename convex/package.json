@@ -1,0 +1,41 @@
+{
+  "name": "@automatio-ai/convex",
+  "version": "0.1.0",
+  "description": "Automatio for Convex: hand a goal in plain words to an agent that works on the web, and read its progress and result as a live query.",
+  "keywords": ["convex", "component", "ai", "agent", "research", "web-search", "automatio"],
+  "license": "MIT",
+  "author": "Automatio <support@automatio.ai> (https://automatio.ai)",
+  "homepage": "https://github.com/automatio-co/automatio-plugins/tree/main/convex#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/automatio-co/automatio-plugins.git", "directory": "convex" },
+  "bugs": "https://github.com/automatio-co/automatio-plugins/issues",
+  "type": "module",
+  "files": ["dist", "src", "!src/**/*.test.ts"],
+  "publishConfig": { "access": "public" },
+  "exports": {
+    "./package.json": "./package.json",
+    ".": { "types": "./dist/client/index.d.ts", "default": "./dist/client/index.js" },
+    "./test": "./src/test.ts",
+    "./_generated/component.js": { "types": "./dist/component/_generated/component.d.ts" },
+    "./_generated/component": { "types": "./dist/component/_generated/component.d.ts" },
+    "./convex.config.js": { "types": "./dist/component/convex.config.d.ts", "default": "./dist/component/convex.config.js" },
+    "./convex.config": { "types": "./dist/component/convex.config.d.ts", "default": "./dist/component/convex.config.js" }
+  },
+  "types": "./dist/client/index.d.ts",
+  "module": "./dist/client/index.js",
+  "scripts": {
+    "codegen": "convex codegen --component-dir ./src/component",
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": { "convex": "^1.52.0" },
+  "devDependencies": {
+    "@edge-runtime/vm": "^5.0.0",
+    "@types/node": "^24",
+    "convex": "^1.52.0",
+    "convex-test": "0.0.75",
+    "typescript": "^5.9.0",
+    "vite": "8.4.0",
+    "vitest": "4.1.12"
+  }
+}
