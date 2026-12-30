@@ -1,0 +1,60 @@
+{
+  "name": "strapi-plugin-automatio",
+  "version": "1.0.0",
+  "description": "Automatio for Strapi: an agent looks things up on the web and drafts text for an entry's fields, from a panel in the edit view.",
+  "keywords": ["strapi", "strapi-plugin", "strapi5", "plugin", "ai", "agent", "research", "content", "automatio"],
+  "license": "MIT",
+  "author": "Automatio <support@automatio.ai> (https://automatio.ai)",
+  "homepage": "https://github.com/automatio-co/automatio-plugins/tree/main/strapi#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/automatio-co/automatio-plugins.git", "directory": "strapi" },
+  "bugs": { "url": "https://github.com/automatio-co/automatio-plugins/issues" },
+  "files": ["dist"],
+  "publishConfig": { "access": "public" },
+  "exports": {
+    "./package.json": "./package.json",
+    "./strapi-admin": {
+      "source": "./admin/src/index.ts",
+      "import": "./dist/admin/index.mjs",
+      "require": "./dist/admin/index.js",
+      "default": "./dist/admin/index.js"
+    },
+    "./strapi-server": {
+      "source": "./server/src/index.ts",
+      "import": "./dist/server/index.mjs",
+      "require": "./dist/server/index.js",
+      "default": "./dist/server/index.js"
+    }
+  },
+  "strapi": {
+    "kind": "plugin",
+    "name": "automatio",
+    "displayName": "Automatio",
+    "description": "An agent looks things up on the web and drafts text for an entry's fields."
+  },
+  "scripts": {
+    "build": "strapi-plugin build",
+    "check": "tsc --noEmit -p admin && tsc --noEmit -p server",
+    "test": "node --test test/*.test.ts",
+    "verify": "strapi-plugin verify"
+  },
+  "devDependencies": {
+    "@strapi/content-manager": "5.68.0",
+    "@strapi/design-system": "2.8.0",
+    "@strapi/icons": "2.8.0",
+    "@strapi/sdk-plugin": "6.1.1",
+    "@strapi/strapi": "5.68.0",
+    "@types/node": "^24",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.3",
+    "styled-components": "^6.1.0",
+    "typescript": "^5.9.0"
+  },
+  "peerDependencies": {
+    "@strapi/design-system": "^2.0.0",
+    "@strapi/strapi": "^5.0.0",
+    "react": "^18.0.0"
+  }
+}

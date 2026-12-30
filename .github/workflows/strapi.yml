@@ -1,0 +1,68 @@
+name: Strapi, for real
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["strapi/**", ".github/workflows/strapi.yml"]
+permissions:
+  contents: read
+jobs:
+  plugin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      STRAPI_TELEMETRY_DISABLED: "true"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - name: Check, test, build and pack the plugin
+        working-directory: strapi
+        run: |
+          cmp server/src/automatio.ts ../payload/src/automatio.ts
+          npm install --no-audit --no-fund
+          npm run check
+          npm test
+          npm run build
+          npm run verify
+          npm pack --pack-destination "$RUNNER_TEMP"
+          tar tzf "$RUNNER_TEMP"/strapi-plugin-automatio-*.tgz
+      - uses: actions/upload-artifact@v4
+        with: { name: package, path: "${{ runner.temp }}/*.tgz" }
+      - name: A fresh site with the packed plugin
+        run: |
+          npx --yes create-strapi@5.68.0 site --non-interactive --use-npm --no-git-init --no-example
+          cd site
+          npm install --no-audit --no-fund "$RUNNER_TEMP"/strapi-plugin-automatio-*.tgz
+          mkdir -p src/api/article/content-types/article
+          cat > src/api/article/content-types/article/schema.json <<'S'
+          {
+            "kind": "collectionType",
+            "collectionName": "articles",
+            "info": { "singularName": "article", "pluralName": "articles", "displayName": "Article" },
+            "options": { "draftAndPublish": true },
+            "attributes": { "title": { "type": "string" }, "summary": { "type": "text" } }
+          }
+          S
+          cat > config/plugins.ts <<'P'
+          export default ({ env }) => ({
+            automatio: { enabled: true, config: { apiKey: env("AUTOMATIO_API_KEY") } },
+          })
+          P
+          echo "AUTOMATIO_API_KEY=made-up-key" >> .env
+          node -p "'Strapi ' + require('@strapi/strapi/package.json').version"
+          npm run build
+          test -d dist/build || find . -maxdepth 3 -name build -not -path "./node_modules/*"
+          if grep -rl made-up-key dist; then echo "the admin files hold the key"; exit 1; fi
+          NODE_OPTIONS="--import $GITHUB_WORKSPACE/strapi/e2e/stand-in.mjs" nohup npm run start > "$RUNNER_TEMP/server.log" 2>&1 &
+          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:1337/_health && break; sleep 2; done
+      - name: Use it in the admin
+        run: |
+          mkdir e2e && cp strapi/e2e/run.mjs e2e/ && cd e2e
+          npm init -y > /dev/null && npm i playwright && npx playwright install --with-deps chromium-headless-shell
+          node run.mjs
+      - if: failure()
+        run: tail -80 "$RUNNER_TEMP/server.log"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: picture, path: e2e/strapi-panel.png }
