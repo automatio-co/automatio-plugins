@@ -8,7 +8,9 @@ Plugins that bring [Automatio](https://automatio.ai) into content systems, shop 
 | [Grist](grist) | https://automatio-co.github.io/automatio-plugins/grist/ | A custom widget: an agent answers a question about the selected row |
 | [Medusa](medusa) | `@automatio-ai/medusa-plugin-automatio` | A widget on the product page: an agent looks a product up and drafts its description |
 | [Strapi](strapi) | `strapi-plugin-automatio` | A panel in the edit view: an agent drafts text for an entry's fields |
+| [Vendure](vendure) | `@automatio-ai/vendure-plugin-automatio` | A block on the product page: an agent looks a product up and drafts its description |
 | [Payload](payload) | `@automatio-ai/payload-plugin-automatio` | A panel in a document's sidebar: an agent drafts text for its fields |
+| [Sanity](sanity) | `sanity-plugin-automatio` | A panel above a document's form: an agent drafts text for its fields |
 | [Convex](convex) | `@automatio-ai/convex` | A component: start tasks from a mutation, read progress and result as a live query |
 | [DatoCMS](datocms) | `datocms-plugin-automatio` (early version) | A record sidebar: run a task, search or read a page, and write the answer into a field |
 

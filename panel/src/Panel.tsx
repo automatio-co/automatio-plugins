@@ -18,6 +18,8 @@ export interface PanelProps {
   write: (targetId: string, text: string) => void | Promise<void>
   /** One value per document: a task that runs is picked up again when the panel opens. */
   storageKey: string
+  /** What the person does after text was written into a field. */
+  afterWrite?: string
 }
 
 type Mode = "task" | "search" | "page"
@@ -40,7 +42,7 @@ const MODES: { id: Mode; label: string; hint: string; field: string; action: str
   { id: "page", label: "Page", hint: "The main text of one page.", field: "Page address", action: "Read" },
 ]
 
-export function Panel({ apiKey, targets, read, write, storageKey }: PanelProps): ReactNode {
+export function Panel({ apiKey, targets, read, write, storageKey, afterWrite = "Check it, then save." }: PanelProps): ReactNode {
   const [mode, setMode] = useState<Mode>("task")
   const [text, setText] = useState("")
   const [sent, setSent] = useState<string[]>([])
@@ -138,7 +140,7 @@ export function Panel({ apiKey, targets, read, write, storageKey }: PanelProps):
     const label = targets.find(t => t.id === target)?.label ?? target
     try {
       await write(target, how === "append" && before.trim() ? `${before}\n\n${answer}` : answer)
-      setDone(`Written into “${label}”. Check it, then save.`)
+      setDone(`Written into “${label}”. ${afterWrite}`)
     } catch (error) {
       setDone(null)
       setNote(`Could not write into “${label}”: ${explain(error)}`)

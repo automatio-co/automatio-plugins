@@ -40,6 +40,7 @@ export function DocumentPanel({ input, targets }: { input: ObjectInputProps; tar
                 input.onChange(set(targets.find(t => t.id === field)?.oneLine ? toOneLine(text) : text, [field]))
               }}
               storageKey={`automatio:${id}`}
+              afterWrite="The draft is saved. Check it before you publish."
             />
             <p className="aut" style={{ marginTop: 12 }}>
               <button
