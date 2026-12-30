@@ -26,7 +26,9 @@ jobs:
           echo "SITE=http://$DOMAIN" >> "$GITHUB_ENV"
           docker run --rm --volume /var/run/docker.sock:/var/run/docker.sock --volume "$PWD/appwrite-server:/usr/src/code/appwrite:rw" \
             --entrypoint=install appwrite/appwrite:2.8.2 --interactive=N --http-port=80 --https-port=443 --domain="$DOMAIN"
-          for i in $(seq 90); do curl -sf "http://$DOMAIN/v1/health/version" && break; sleep 2; done
+          up() { for i in $(seq 30); do curl -sf "http://$DOMAIN/v1/health/version" && return; sleep 2; done; return 1; }
+          # Sometimes the router starts before the server and does not notice it.
+          up || { docker restart appwrite-traefik; up; }
           docker pull -q openruntimes/node:v5-22
       - name: Use it
         run: |
