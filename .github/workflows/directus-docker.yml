@@ -20,10 +20,10 @@ jobs:
       - name: Directus loads the operation
         run: |
           PASSWORD=$(openssl rand -hex 16)
-          docker run -d --name d -p 8055:8055 -e SECRET=$(openssl rand -hex 16) -e ADMIN_EMAIL=admin@example.com -e ADMIN_PASSWORD=$PASSWORD -e DB_CLIENT=sqlite3 -e DB_FILENAME=/directus/database/data.db guide
+          docker run -d --name directus -p 8055:8055 -e SECRET=$(openssl rand -hex 16) -e ADMIN_EMAIL=admin@example.com -e ADMIN_PASSWORD=$PASSWORD -e DB_CLIENT=sqlite3 -e DB_FILENAME=/directus/database/data.db guide
           for i in $(seq 60); do curl -sf localhost:8055/server/ping && break; sleep 3; done
           TOKEN=$(curl -s localhost:8055/auth/login -H 'content-type: application/json' -d "{\"email\":\"admin@example.com\",\"password\":\"$PASSWORD\"}" | jq -r .data.access_token)
           curl -s localhost:8055/extensions -H "authorization: Bearer $TOKEN" | tee extensions.json
           jq -e '.data[] | select(.schema.name == "@automatio-ai/directus-extension-automatio" and .meta.enabled and .schema.type == "operation")' extensions.json
       - if: failure()
-        run: docker logs d | tail -50
+        run: docker logs directus | tail -50
