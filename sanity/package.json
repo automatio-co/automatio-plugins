@@ -1,0 +1,59 @@
+{
+  "name": "sanity-plugin-automatio",
+  "version": "1.0.0",
+  "description": "Automatio for Sanity Studio: an agent looks things up on the web and drafts text for a document's fields.",
+  "keywords": [
+    "sanity",
+    "sanity-plugin",
+    "sanity.io",
+    "ai",
+    "agent",
+    "research",
+    "content",
+    "automatio"
+  ],
+  "license": "MIT",
+  "author": "Automatio <support@automatio.ai> (https://automatio.ai)",
+  "homepage": "https://github.com/automatio-co/automatio-plugins/tree/main/sanity#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/automatio-co/automatio-plugins.git",
+    "directory": "sanity"
+  },
+  "bugs": "https://github.com/automatio-co/automatio-plugins/issues",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "vite build && cp types/index.d.ts dist/",
+    "check": "tsc --noEmit",
+    "test": "node --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "7.1.0",
+    "styled-components": "^6.7.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.4.6"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "sanity": "^7.0.0-0"
+  }
+}

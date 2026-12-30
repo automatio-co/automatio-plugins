@@ -46,6 +46,7 @@ try {
   await page.waitForURL(url => !url.pathname.includes("/auth/"), { timeout: 60_000 })
   await page.goto(`${SITE}/admin/content-manager/collection-types/api::article.article/${id}`, { timeout: 120_000 })
   await page.getByLabel("What should be found out or written?").fill("Write one sentence about this.")
+  assert.equal(await page.getByRole("checkbox").count(), 2, "only title and summary are offered")
   await page.getByRole("checkbox", { name: "title" }).click()
   await page.getByRole("button", { name: "Start", exact: true }).click()
   await page.getByText("The agent is working").waitFor()

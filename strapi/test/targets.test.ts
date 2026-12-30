@@ -11,6 +11,7 @@ test("only text fields a person can write are offered", () => {
     slug: { type: "uid" },
     secret: { type: "string", visible: false },
     fixed: { type: "string", writable: false },
+    documentId: { type: "string" },
     locale: { type: "string" },
     price: { type: "decimal" },
   })
