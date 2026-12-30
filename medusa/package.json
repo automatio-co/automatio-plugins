@@ -1,0 +1,53 @@
+{
+  "name": "@automatio-ai/medusa-plugin-automatio",
+  "version": "1.0.0",
+  "description": "Automatio for Medusa: an agent looks up facts about a product on the web and drafts its description in the admin. Also a module for your own workflows.",
+  "keywords": ["medusa", "medusa-v2", "medusa-plugin", "medusa-plugin-integration", "medusa-plugin-other", "ai", "agent", "product-description", "research", "automatio"],
+  "license": "MIT",
+  "author": "Automatio <support@automatio.ai> (https://automatio.ai)",
+  "homepage": "https://github.com/automatio-co/automatio-plugins/tree/main/medusa#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/automatio-co/automatio-plugins.git", "directory": "medusa" },
+  "bugs": "https://github.com/automatio-co/automatio-plugins/issues",
+  "files": [".medusa/server"],
+  "publishConfig": { "access": "public" },
+  "exports": {
+    "./package.json": "./package.json",
+    "./.medusa/server/src/modules/*": "./.medusa/server/src/modules/*/index.js",
+    "./modules/*": "./.medusa/server/src/modules/*/index.js",
+    "./*": "./.medusa/server/src/*.js",
+    "./admin": {
+      "import": "./.medusa/server/src/admin/index.mjs",
+      "require": "./.medusa/server/src/admin/index.js",
+      "default": "./.medusa/server/src/admin/index.js"
+    }
+  },
+  "scripts": {
+    "build": "medusa plugin:build",
+    "check": "tsc --noEmit && tsc --noEmit -p src/admin",
+    "test": "node --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@medusajs/admin-sdk": "2.25.7",
+    "@medusajs/cli": "2.25.7",
+    "@medusajs/framework": "2.25.7",
+    "@medusajs/js-sdk": "2.25.7",
+    "@medusajs/medusa": "2.25.7",
+    "@medusajs/ui": "4.3.7",
+    "@swc/core": "^1.7.28",
+    "@types/node": "^24",
+    "@types/react": "^18.3.2",
+    "@types/react-dom": "^18.2.25",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "typescript": "^5.6.2",
+    "vite": "^7.3.7"
+  },
+  "peerDependencies": {
+    "@medusajs/admin-sdk": "^2.17.2",
+    "@medusajs/framework": "^2.17.2",
+    "@medusajs/js-sdk": "^2.17.2",
+    "@medusajs/medusa": "^2.17.2",
+    "@medusajs/ui": "^4.0.0"
+  },
+  "engines": { "node": ">=20" }
+}

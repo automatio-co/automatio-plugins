@@ -1,0 +1,69 @@
+name: Medusa, for real
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["medusa/**", ".github/workflows/medusa.yml"]
+permissions:
+  contents: read
+jobs:
+  plugin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 20
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/shop
+      MEDUSA_DISABLE_TELEMETRY: "true"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - name: Check, test, build and pack the plugin
+        working-directory: medusa
+        run: |
+          npm install --no-audit --no-fund
+          npm run check
+          npm test
+          npm run build
+          npm pack --pack-destination "$RUNNER_TEMP"
+          tar tzf "$RUNNER_TEMP"/automatio-ai-medusa-plugin-automatio-*.tgz
+      - uses: actions/upload-artifact@v4
+        with: { name: package, path: "${{ runner.temp }}/*.tgz" }
+      - name: A fresh shop with the packed plugin
+        run: |
+          PGPASSWORD=postgres psql -h localhost -U postgres -c 'create database shop'
+          git clone --depth 1 https://github.com/medusajs/medusa-starter-default shop
+          cd shop
+          rm -f yarn.lock package-lock.json pnpm-lock.yaml
+          npm install --no-audit --no-fund --legacy-peer-deps "$RUNNER_TEMP"/automatio-ai-medusa-plugin-automatio-*.tgz
+          cat > medusa-config.ts <<'C'
+          import { defineConfig } from "@medusajs/framework/utils"
+          module.exports = defineConfig({
+            projectConfig: {
+              databaseUrl: process.env.DATABASE_URL,
+              http: { storeCors: "http://localhost:9000", adminCors: "http://localhost:9000", authCors: "http://localhost:9000", jwtSecret: "test", cookieSecret: "test" },
+            },
+            plugins: [{ resolve: "@automatio-ai/medusa-plugin-automatio", options: { apiKey: process.env.AUTOMATIO_API_KEY } }],
+          })
+          C
+          node -p "'Medusa ' + require('@medusajs/medusa/package.json').version"
+          export AUTOMATIO_API_KEY=made-up-key
+          npx medusa db:migrate
+          npx medusa user -e admin@example.com -p supersecret
+          NODE_OPTIONS="--import $GITHUB_WORKSPACE/medusa/e2e/stand-in.mjs" nohup npx medusa develop > server.log 2>&1 &
+          for i in $(seq 90); do curl -sf http://localhost:9000/health && break; sleep 2; done
+      - name: Use it in the admin
+        run: |
+          mkdir e2e && cp medusa/e2e/run.mjs e2e/ && cd e2e
+          npm init -y > /dev/null && npm i playwright && npx playwright install --with-deps chromium-headless-shell
+          node run.mjs
+      - if: failure()
+        run: tail -80 shop/server.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: picture, path: e2e/medusa-widget.png }
