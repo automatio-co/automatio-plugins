@@ -16,5 +16,6 @@
     "test": "npm run build && node --test test/*.test.ts"
   },
   "peerDependencies": { "@saltcorn/data": ">=1.0.0" },
+  "peerDependenciesMeta": { "@saltcorn/data": { "optional": true } },
   "devDependencies": { "@types/node": "^24", "esbuild": "^0.28.0", "typescript": "^5.9.0" }
 }

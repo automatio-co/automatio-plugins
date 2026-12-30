@@ -21,9 +21,11 @@ jobs:
       - name: Check, test, build and pack the plugin
         working-directory: saltcorn
         run: |
-          npm ci --legacy-peer-deps --no-audit --no-fund
+          npm ci --no-audit --no-fund
           npm run check
           npm test
+          # Saltcorn runs "npm install" in a plugin that lists build tools: leave them out of the package.
+          npm pkg delete devDependencies
           npm pack --pack-destination "$RUNNER_TEMP"
           mkdir "$RUNNER_TEMP/plugin" && tar xzf "$RUNNER_TEMP"/saltcorn-automatio-*.tgz -C "$RUNNER_TEMP/plugin"
       - uses: actions/upload-artifact@v4
