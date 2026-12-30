@@ -1,0 +1,32 @@
+name: Grist, for real
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["grist/**", "docs/grist/**", ".github/workflows/grist.yml"]
+permissions:
+  contents: read
+jobs:
+  widget:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+      - name: Start Grist
+        run: |
+          docker run -d --name grist -p 8484:8484 -e GRIST_DEFAULT_EMAIL=test@example.com -e GRIST_SINGLE_ORG=docs -e APP_HOME_URL=http://localhost:8484 gristlabs/grist:latest
+          for i in $(seq 60); do curl -sf http://localhost:8484/status && break; sleep 2; done
+          docker exec grist node -p "require('/grist/package.json').version"
+      - run: mkdir e2e && cp grist/e2e/run.mjs e2e/ && cd e2e && npm init -y > /dev/null && npm i playwright && npx playwright install --with-deps chromium-headless-shell
+      - run: node run.mjs
+        working-directory: e2e
+      - if: failure()
+        run: docker logs grist | tail -60
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: picture
+          path: e2e/grist-widget.png
