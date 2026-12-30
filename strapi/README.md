@@ -13,7 +13,9 @@ npm install strapi-plugin-automatio
 Create an [API key](https://automatio.ai/integrations?tab=api-keys) with "Agent runs" ticked (an account starts with 1,000 free credits, no card) and put it in `.env` as `AUTOMATIO_API_KEY`. Then, in `config/plugins.ts`:
 
 ```ts
-export default ({ env }) => ({
+import type { Core } from "@strapi/strapi"
+
+export default ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin => ({
   automatio: {
     enabled: true,
     config: { apiKey: env("AUTOMATIO_API_KEY") },

@@ -45,7 +45,8 @@ jobs:
           }
           S
           cat > config/plugins.ts <<'P'
-          export default ({ env }) => ({
+          import type { Core } from "@strapi/strapi"
+          export default ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin => ({
             automatio: { enabled: true, config: { apiKey: env("AUTOMATIO_API_KEY") } },
           })
           P
