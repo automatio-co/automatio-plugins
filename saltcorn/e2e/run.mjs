@@ -1,6 +1,5 @@
 // Uses the plugin in a real Saltcorn: the key is entered in the settings, a new row gets its text from the agent.
 import assert from "node:assert/strict"
-import { execFileSync } from "node:child_process"
 import { chromium } from "playwright"
 
 const SITE = "http://localhost:3000"
@@ -45,8 +44,7 @@ try {
   assert.equal(row.description, "A mug for tests.")
   assert.equal(row.saves, null, "writing the answer started no trigger")
 
-  const id = execFileSync("saltcorn", ["list-triggers"], { encoding: "utf8" }).match(/^.*describe.*$/m)?.[0].match(/\d+/)?.[0] ?? "1"
-  await page.goto(`${SITE}/actions/configure/${id}`)
+  await page.goto(`${SITE}/actions/configure/describe`)
   await page.getByText("What the agent should do").waitFor()
   await page.screenshot({ path: "saltcorn.png" })
   console.log("ok: a new row in a real Saltcorn got its description from the agent, and no other trigger ran")
