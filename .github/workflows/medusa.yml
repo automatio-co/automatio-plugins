@@ -10,6 +10,11 @@ jobs:
   plugin:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # The starter shop as it is (Medusa 2.18, React 18), and the newest Medusa (React 19).
+        medusa: [starter, "2.25.7"]
     services:
       postgres:
         image: postgres:17
@@ -33,14 +38,18 @@ jobs:
           npm pack --pack-destination "$RUNNER_TEMP"
           tar tzf "$RUNNER_TEMP"/automatio-ai-medusa-plugin-automatio-*.tgz
       - uses: actions/upload-artifact@v4
-        with: { name: package, path: "${{ runner.temp }}/*.tgz" }
+        with: { name: "package-${{ matrix.medusa }}", path: "${{ runner.temp }}/*.tgz" }
       - name: A fresh shop with the packed plugin
         run: |
           PGPASSWORD=postgres psql -h localhost -U postgres -c 'create database shop'
           git clone --depth 1 https://github.com/medusajs/medusa-starter-default shop
           cd shop
           rm -f yarn.lock package-lock.json pnpm-lock.yaml
-          npm install --no-audit --no-fund --legacy-peer-deps "$RUNNER_TEMP"/automatio-ai-medusa-plugin-automatio-*.tgz
+          if [ "${{ matrix.medusa }}" != starter ]; then
+            sed -i -E 's#("@medusajs/(admin-sdk|cli|framework|medusa|test-utils)": )"[^"]+"#\1"${{ matrix.medusa }}"#; s#("(@types/)?react(-dom)?": )"[^"]+"#\1"^19.0.0"#; s#("vite": )"[^"]+"#\1"^7.3.7"#' package.json
+          fi
+          npm install --no-audit --no-fund
+          npm install --no-audit --no-fund "$RUNNER_TEMP"/automatio-ai-medusa-plugin-automatio-*.tgz
           cat > medusa-config.ts <<'C'
           import { defineConfig } from "@medusajs/framework/utils"
           module.exports = defineConfig({
@@ -66,4 +75,4 @@ jobs:
         run: tail -80 shop/server.log
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: picture, path: e2e/medusa-widget.png }
+        with: { name: "picture-${{ matrix.medusa }}", path: e2e/medusa-widget.png }
