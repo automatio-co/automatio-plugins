@@ -65,6 +65,10 @@ try {
     await doc.openDocPage(grid.viewRef)
   }, WIDGET)
 
+  // The welcome tour of a new account lies over the page.
+  await page.getByText("Editing Data").waitFor({ timeout: 15_000 }).then(() => page.keyboard.press("Escape"), () => {})
+  await page.getByText("Editing Data").waitFor({ state: "detached" })
+
   const widget = page.frameLocator(`iframe[src^="${WIDGET}"]`)
   await widget.locator("#key").fill("made-up-key")
   await widget.locator("#key-form button").click()
