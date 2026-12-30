@@ -1,0 +1,40 @@
+name: Appwrite, for real
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["appwrite/src/**", "appwrite/e2e/**", ".github/workflows/appwrite.yml"]
+permissions:
+  contents: read
+jobs:
+  function:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - name: Test and pack the function
+        working-directory: appwrite
+        run: |
+          npm test
+          tar -czf "$RUNNER_TEMP/code.tar.gz" package.json src e2e/stand-in.js
+      - name: A fresh Appwrite
+        run: |
+          # A name the function's own container can reach too.
+          DOMAIN="$(hostname -I | cut -d' ' -f1 | tr . -).sslip.io"
+          echo "SITE=http://$DOMAIN" >> "$GITHUB_ENV"
+          docker run --rm --volume /var/run/docker.sock:/var/run/docker.sock --volume "$PWD/appwrite-server:/usr/src/code/appwrite:rw" \
+            --entrypoint=install appwrite/appwrite:2.8.2 --interactive=N --http-port=80 --https-port=443 --domain="$DOMAIN"
+          for i in $(seq 90); do curl -sf "http://$DOMAIN/v1/health/version" && break; sleep 2; done
+          docker pull -q openruntimes/node:v5-22
+      - name: Use it
+        run: |
+          mkdir e2e && cp appwrite/e2e/run.mjs e2e/ && cd e2e
+          npm init -y > /dev/null && npm i playwright && npx playwright install --with-deps chromium-headless-shell
+          node run.mjs "$RUNNER_TEMP/code.tar.gz"
+      - if: failure()
+        run: docker ps -a --format '{{.Names}} {{.Status}}'; docker logs --tail 60 appwrite; docker logs --tail 60 appwrite-worker
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: picture, path: "e2e/*.png" }
