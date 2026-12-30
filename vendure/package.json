@@ -1,0 +1,27 @@
+{
+  "name": "@automatio-ai/vendure-plugin-automatio",
+  "version": "1.0.0",
+  "description": "Automatio for Vendure: an agent looks a product up on the web and drafts its description, from the product page of the Dashboard.",
+  "keywords": ["vendure", "vendure-plugin", "ecommerce", "ai", "agent", "research", "product-description", "automatio"],
+  "license": "MIT",
+  "author": "Automatio <support@automatio.ai> (https://automatio.ai)",
+  "homepage": "https://github.com/automatio-co/automatio-plugins/tree/main/vendure#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/automatio-co/automatio-plugins.git", "directory": "vendure" },
+  "bugs": "https://github.com/automatio-co/automatio-plugins/issues",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist", "README.md", "CHANGELOG.md"],
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && mkdir -p dist/dashboard && cp src/dashboard/*.tsx dist/dashboard/",
+    "check": "tsc --noEmit -p tsconfig.build.json && ! (tsc -p tsconfig.dashboard.json | grep '^src/')",
+    "test": "node --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@vendure/core": "3.9.0",
+    "@vendure/dashboard": "3.9.0",
+    "typescript": "^5.9.0"
+  }
+}

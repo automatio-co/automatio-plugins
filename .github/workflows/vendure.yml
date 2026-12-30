@@ -1,0 +1,51 @@
+name: Vendure, for real
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["vendure/**", ".github/workflows/vendure.yml"]
+permissions:
+  contents: read
+jobs:
+  plugin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - name: Check, test, build and pack the plugin
+        working-directory: vendure
+        run: |
+          npm install --no-audit --no-fund
+          npm run check
+          npm test
+          cmp src/client.ts ../medusa/src/modules/automatio/client.ts
+          npm run build
+          npm pack --pack-destination "$RUNNER_TEMP"
+          tar tzf "$RUNNER_TEMP"/automatio-ai-vendure-plugin-automatio-*.tgz
+      - uses: actions/upload-artifact@v4
+        with: { name: package, path: "${{ runner.temp }}/*.tgz" }
+      - name: A fresh shop with the packed plugin
+        run: |
+          npx --yes @vendure/create@3.9.0 shop --ci --use-npm --log-level info
+          cd shop
+          npm install --no-audit --no-fund "$RUNNER_TEMP"/automatio-ai-vendure-plugin-automatio-*.tgz
+          sed -i -e "1i import { AutomatioPlugin } from '@automatio-ai/vendure-plugin-automatio';" \
+            -e 's/^    plugins: \[/    plugins: [\n        AutomatioPlugin.init({ apiKey: process.env.AUTOMATIO_API_KEY! }),/' src/vendure-config.ts
+          grep -n Automatio src/vendure-config.ts
+          export AUTOMATIO_API_KEY=made-up-key
+          node -p "JSON.stringify(require('./package.json').scripts)"
+          npm run build
+          NODE_OPTIONS="--import $GITHUB_WORKSPACE/vendure/e2e/stand-in.mjs" nohup node ./dist/index.js > "$RUNNER_TEMP/server.log" 2>&1 &
+          for i in $(seq 60); do curl -sf http://localhost:3000/health && break; sleep 2; done
+      - name: Use it in the Dashboard
+        run: |
+          mkdir e2e && cp vendure/e2e/run.mjs e2e/ && cd e2e
+          npm init -y > /dev/null && npm i playwright && npx playwright install --with-deps chromium-headless-shell
+          node run.mjs
+      - if: failure()
+        run: tail -80 "$RUNNER_TEMP/server.log"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: picture, path: e2e/vendure-dashboard.png }
