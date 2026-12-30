@@ -52,7 +52,7 @@ async function add(functionId, entrypoint) {
   })
   for (const [key, value] of Object.entries({
     AUTOMATIO_API_KEY: "made-up-key", AUTOMATIO_GOAL: "Describe {name}", AUTOMATIO_COLUMN: "description",
-  })) await call("POST", `/functions/${functionId}/variables`, { variableId: key.toLowerCase(), key, value, secret: key.endsWith("KEY") })
+  })) await call("POST", `/functions/${functionId}/variables`, { variableId: "unique()", key, value, secret: key.endsWith("KEY") })
   const form = new FormData()
   form.set("code", code, "code.tar.gz")
   form.set("activate", "true")
