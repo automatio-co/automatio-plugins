@@ -1,0 +1,10 @@
+node_modules
+dist
+*.tgz
+.env*
+.tmp
+.cache
+.medusa
+.strapi
+*.db
+*.log

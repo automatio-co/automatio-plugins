@@ -1,0 +1,41 @@
+{
+  "name": "@automatio-ai/directus-extension-automatio",
+  "version": "1.0.0",
+  "description": "A Flow operation for Directus: give a web task to an Automatio agent, search the web, read a page or take a screenshot, and use the result in the next step.",
+  "keywords": ["directus", "directus-extension", "directus-extension-operation", "ai", "agent", "web-search", "screenshot", "research", "automatio"],
+  "license": "MIT",
+  "author": "Automatio <support@automatio.ai> (https://automatio.ai)",
+  "homepage": "https://github.com/automatio-co/automatio-plugins/tree/main/directus#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/automatio-co/automatio-plugins.git", "directory": "directus" },
+  "bugs": "https://github.com/automatio-co/automatio-plugins/issues",
+  "icon": "travel_explore",
+  "type": "module",
+  "files": ["dist"],
+  "publishConfig": { "access": "public" },
+  "directus:extension": {
+    "type": "operation",
+    "path": { "app": "dist/app.js", "api": "dist/api.js" },
+    "source": { "app": "src/app.ts", "api": "src/api.ts" },
+    "host": ">=11.0.0",
+    "sandbox": {
+      "enabled": true,
+      "requestedScopes": {
+        "request": { "methods": ["GET", "POST"], "urls": ["https://automatio.ai/api/v1/*"] },
+        "sleep": {}
+      }
+    }
+  },
+  "scripts": {
+    "build": "directus-extension build",
+    "validate": "directus-extension validate",
+    "check": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "prepublishOnly": "npm run check && npm test && npm run build && npm run validate"
+  },
+  "devDependencies": {
+    "@directus/extensions-sdk": "18.1.3",
+    "@types/node": "^24",
+    "typescript": "^5.9.0",
+    "vue": "^3.5.0"
+  }
+}
