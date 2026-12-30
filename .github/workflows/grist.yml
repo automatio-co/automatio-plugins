@@ -17,7 +17,7 @@ jobs:
           node-version: 26
       - name: Start Grist
         run: |
-          docker run -d --name grist -p 8484:8484 -e GRIST_DEFAULT_EMAIL=test@example.com -e GRIST_SINGLE_ORG=docs -e APP_HOME_URL=http://localhost:8484 gristlabs/grist:latest
+          docker run -d --name grist -p 8484:8484 -e GRIST_DEFAULT_EMAIL=test@example.com -e GRIST_IN_SERVICE=true -e GRIST_SINGLE_ORG=docs -e APP_HOME_URL=http://localhost:8484 gristlabs/grist:latest
           for i in $(seq 60); do curl -sf http://localhost:8484/status && break; sleep 2; done
           docker exec grist node -p "require('/grist/package.json').version"
       - run: mkdir e2e && cp grist/e2e/run.mjs e2e/ && cd e2e && npm init -y > /dev/null && npm i playwright && npx playwright install --with-deps chromium-headless-shell
