@@ -43,6 +43,8 @@ try {
   await answer.scrollIntoViewIfNeeded()
   await page.screenshot({ path: "medusa-widget.png" })
   await page.getByRole("button", { name: "Save as description" }).click()
+  // The page loads anew after the save: the answer box is gone and the product shows its description.
+  await answer.waitFor({ state: "detached", timeout: 30_000 })
   await page.getByText("A mug for tests.").first().waitFor({ timeout: 30_000 })
   const saved = await call(`/admin/products/${id}`, as)
   assert.equal(saved.body.product.description, "A mug for tests.")
