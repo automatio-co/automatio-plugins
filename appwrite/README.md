@@ -15,6 +15,7 @@ It has no dependencies and works on Appwrite Cloud and on a self-hosted Appwrite
 | Events | `tablesdb.<your database>.tables.<your table>.rows.*.create` |
 | Scopes | `rows.write` |
 | Timeout | 900 seconds |
+| Logging | On. It is off for a new function, and then you do not see why a run failed. |
 | Execute access | Nobody. The event starts it. |
 
 4. Add three variables:

@@ -47,7 +47,7 @@ await until("The columns", 60, async () => {
 
 async function add(functionId, entrypoint) {
   await call("POST", "/functions", {
-    functionId, name: functionId, runtime: "node-22", entrypoint, timeout: 900,
+    functionId, name: functionId, runtime: "node-22", entrypoint, timeout: 900, logging: true,
     events: ["tablesdb.shop.tables.products.rows.*.create"], scopes: ["rows.write"],
   })
   for (const [key, value] of Object.entries({
