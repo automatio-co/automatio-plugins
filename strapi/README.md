@@ -36,4 +36,6 @@ Super admins see the panel. For other roles tick "Start Automatio tasks (uses cr
 - The instruction, and the text of the fields you tick, is sent to Automatio. See the [privacy policy](https://automatio.ai/privacy).
 - Answers are written by an AI model. Check the facts before you publish.
 
+Guide with a first task: https://automatio.ai/docs/integrations/strapi
+
 Questions: support@automatio.ai. MIT licence.

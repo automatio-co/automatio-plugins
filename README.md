@@ -19,4 +19,6 @@ Plugins that bring [Automatio](https://automatio.ai) into content systems, shop 
 
 Every plugin needs an Automatio account (free to start, 1,000 credits, no card) and an [API key](https://automatio.ai/integrations?tab=api-keys). Calls use credits of that account.
 
+All plugins and packages: https://automatio.ai/docs/integrations/plugins
+
 Questions: support@automatio.ai. MIT licence.

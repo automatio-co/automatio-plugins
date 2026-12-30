@@ -1,11 +1,11 @@
 {
   "name": "strapi-plugin-automatio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Automatio for Strapi: an agent looks things up on the web and drafts text for an entry's fields, from a panel in the edit view.",
   "keywords": ["strapi", "strapi-plugin", "strapi5", "plugin", "ai", "agent", "research", "content", "automatio"],
   "license": "MIT",
   "author": "Automatio <support@automatio.ai> (https://automatio.ai)",
-  "homepage": "https://github.com/automatio-co/automatio-plugins/tree/main/strapi#readme",
+  "homepage": "https://automatio.ai/docs/integrations/strapi",
   "repository": { "type": "git", "url": "git+https://github.com/automatio-co/automatio-plugins.git", "directory": "strapi" },
   "bugs": { "url": "https://github.com/automatio-co/automatio-plugins/issues" },
   "files": ["dist"],

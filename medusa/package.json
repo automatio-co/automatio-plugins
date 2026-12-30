@@ -1,6 +1,6 @@
 {
   "name": "@automatio-ai/medusa-plugin-automatio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Automatio for Medusa: an agent looks up facts about a product on the web and drafts its description in the admin. Also a module for your own workflows.",
   "keywords": [
     "medusa",
@@ -16,7 +16,7 @@
   ],
   "license": "MIT",
   "author": "Automatio <support@automatio.ai> (https://automatio.ai)",
-  "homepage": "https://github.com/automatio-co/automatio-plugins/tree/main/medusa#readme",
+  "homepage": "https://automatio.ai/docs/integrations/medusa",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/automatio-co/automatio-plugins.git",

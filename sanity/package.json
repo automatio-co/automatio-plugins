@@ -1,6 +1,6 @@
 {
   "name": "sanity-plugin-automatio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Automatio for Sanity Studio: an agent looks things up on the web and drafts text for a document's fields.",
   "keywords": [
     "sanity",
@@ -14,7 +14,7 @@
   ],
   "license": "MIT",
   "author": "Automatio <support@automatio.ai> (https://automatio.ai)",
-  "homepage": "https://github.com/automatio-co/automatio-plugins/tree/main/sanity#readme",
+  "homepage": "https://automatio.ai/docs/integrations/sanity",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/automatio-co/automatio-plugins.git",

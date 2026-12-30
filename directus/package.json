@@ -1,11 +1,11 @@
 {
   "name": "@automatio-ai/directus-extension-automatio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A Flow operation for Directus: give a web task to an Automatio agent, search the web, read a page or take a screenshot, and use the result in the next step.",
   "keywords": ["directus", "directus-extension", "directus-extension-operation", "ai", "agent", "web-search", "screenshot", "research", "automatio"],
   "license": "MIT",
   "author": "Automatio <support@automatio.ai> (https://automatio.ai)",
-  "homepage": "https://github.com/automatio-co/automatio-plugins/tree/main/directus#readme",
+  "homepage": "https://automatio.ai/docs/integrations/directus",
   "repository": { "type": "git", "url": "git+https://github.com/automatio-co/automatio-plugins.git", "directory": "directus" },
   "bugs": "https://github.com/automatio-co/automatio-plugins/issues",
   "icon": "travel_explore",

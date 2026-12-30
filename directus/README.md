@@ -37,4 +37,6 @@ For a manual install put this package in the `extensions` folder: `npm install @
 - Every call uses credits of your Automatio account. See [pricing](https://automatio.ai/pricing).
 - The goal, query or address you enter is sent to Automatio. See the [privacy policy](https://automatio.ai/privacy).
 
+Guide with a first task: https://automatio.ai/docs/integrations/directus
+
 Questions: support@automatio.ai. MIT licence.

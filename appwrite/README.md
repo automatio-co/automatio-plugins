@@ -41,4 +41,6 @@ It has no dependencies and works on Appwrite Cloud and on a self-hosted Appwrite
 
 `npm test` runs the tests. The workflow [Appwrite, for real](../.github/workflows/appwrite.yml) puts the function into a new Appwrite, adds a row and waits for its description.
 
+Guide with a first task: https://automatio.ai/docs/integrations/appwrite
+
 Questions: support@automatio.ai. MIT licence. The text of the goal is sent to Automatio, see the [privacy policy](https://automatio.ai/privacy).

@@ -38,4 +38,6 @@ The key is kept in the editor's browser. It is not written into your dataset or 
 - The instruction, and the text of the fields you tick, is sent to Automatio. See the [privacy policy](https://automatio.ai/privacy).
 - Answers are written by an AI model. Check the facts before you publish.
 
+Guide with a first task: https://automatio.ai/docs/integrations/sanity
+
 Questions: support@automatio.ai. MIT licence.

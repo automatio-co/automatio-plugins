@@ -57,4 +57,6 @@ const searchStep = createStep("search-the-web", async (query: string, { containe
 
 The instruction and the product's title, subtitle, description, collection, material and codes. See the [privacy policy](https://automatio.ai/privacy). Answers are written by an AI model: check the facts before you publish them.
 
+Guide with a first task: https://automatio.ai/docs/integrations/medusa
+
 Questions: support@automatio.ai. MIT licence.
