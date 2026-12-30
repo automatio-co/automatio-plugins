@@ -64,7 +64,7 @@ jobs:
           export AUTOMATIO_API_KEY=made-up-key
           npx medusa db:migrate
           npx medusa user -e admin@example.com -p supersecret
-          NODE_OPTIONS="--import $GITHUB_WORKSPACE/medusa/e2e/stand-in.mjs" nohup npx medusa develop > server.log 2>&1 &
+          NODE_OPTIONS="--import $GITHUB_WORKSPACE/medusa/e2e/stand-in.mjs" nohup npx medusa develop > "$RUNNER_TEMP/server.log" 2>&1 &
           for i in $(seq 90); do curl -sf http://localhost:9000/health && break; sleep 2; done
       - name: Use it in the admin
         run: |
@@ -72,7 +72,7 @@ jobs:
           npm init -y > /dev/null && npm i playwright && npx playwright install --with-deps chromium-headless-shell
           node run.mjs
       - if: failure()
-        run: tail -80 shop/server.log
+        run: tail -80 "$RUNNER_TEMP/server.log"
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "picture-${{ matrix.medusa }}", path: e2e/medusa-widget.png }

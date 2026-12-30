@@ -2,14 +2,33 @@
   "name": "@automatio-ai/medusa-plugin-automatio",
   "version": "1.0.0",
   "description": "Automatio for Medusa: an agent looks up facts about a product on the web and drafts its description in the admin. Also a module for your own workflows.",
-  "keywords": ["medusa", "medusa-v2", "medusa-plugin", "medusa-plugin-integration", "medusa-plugin-other", "ai", "agent", "product-description", "research", "automatio"],
+  "keywords": [
+    "medusa",
+    "medusa-v2",
+    "medusa-plugin",
+    "medusa-plugin-integration",
+    "medusa-plugin-other",
+    "ai",
+    "agent",
+    "product-description",
+    "research",
+    "automatio"
+  ],
   "license": "MIT",
   "author": "Automatio <support@automatio.ai> (https://automatio.ai)",
   "homepage": "https://github.com/automatio-co/automatio-plugins/tree/main/medusa#readme",
-  "repository": { "type": "git", "url": "git+https://github.com/automatio-co/automatio-plugins.git", "directory": "medusa" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/automatio-co/automatio-plugins.git",
+    "directory": "medusa"
+  },
   "bugs": "https://github.com/automatio-co/automatio-plugins/issues",
-  "files": [".medusa/server"],
-  "publishConfig": { "access": "public" },
+  "files": [
+    ".medusa/server"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     "./package.json": "./package.json",
     "./.medusa/server/src/modules/*": "./.medusa/server/src/modules/*/index.js",
@@ -39,15 +58,16 @@
     "@types/react-dom": "^19",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "ts-node": "^10.9.2",
     "typescript": "^5.6.2",
     "vite": "^7.3.7"
   },
   "peerDependencies": {
     "@medusajs/admin-sdk": "^2.17.2",
     "@medusajs/framework": "^2.17.2",
-    "@medusajs/js-sdk": "^2.17.2",
-    "@medusajs/medusa": "^2.17.2",
-    "@medusajs/ui": "^4.0.0"
+    "@medusajs/medusa": "^2.17.2"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }
