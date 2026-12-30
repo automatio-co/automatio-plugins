@@ -1,0 +1,39 @@
+{
+  "name": "@automatio-ai/payload-plugin-automatio",
+  "version": "1.0.0",
+  "description": "Automatio for Payload CMS: an agent looks things up on the web and drafts text for a document's fields, from the admin sidebar.",
+  "keywords": ["payload", "payloadcms", "payload-plugin", "ai", "agent", "research", "content", "automatio"],
+  "license": "MIT",
+  "author": "Automatio <support@automatio.ai> (https://automatio.ai)",
+  "homepage": "https://github.com/automatio-co/automatio-plugins/tree/main/payload#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/automatio-co/automatio-plugins.git", "directory": "payload" },
+  "bugs": "https://github.com/automatio-co/automatio-plugins/issues",
+  "type": "module",
+  "files": ["dist"],
+  "publishConfig": { "access": "public" },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./client": { "types": "./dist/client.d.ts", "default": "./dist/client.js" }
+  },
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc --noEmit",
+    "test": "node --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@payloadcms/ui": "3.97.0",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "next": "^16.5.0",
+    "payload": "3.97.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.0"
+  },
+  "peerDependencies": {
+    "@payloadcms/ui": "^3.0.0",
+    "payload": "^3.0.0",
+    "react": "^19.0.0"
+  }
+}

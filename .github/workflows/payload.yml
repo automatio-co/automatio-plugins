@@ -1,0 +1,50 @@
+name: Payload, for real
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["payload/**", ".github/workflows/payload.yml"]
+permissions:
+  contents: read
+jobs:
+  plugin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - name: Check, test, build and pack the plugin
+        working-directory: payload
+        run: |
+          cmp src/automatio.ts ../medusa/src/modules/automatio/client.ts
+          npm install --no-audit --no-fund
+          npm run check
+          npm test
+          npm run build
+          npm pack --pack-destination "$RUNNER_TEMP"
+          tar tzf "$RUNNER_TEMP"/automatio-ai-payload-plugin-automatio-*.tgz
+      - uses: actions/upload-artifact@v4
+        with: { name: package, path: "${{ runner.temp }}/*.tgz" }
+      - name: A fresh site with the packed plugin
+        run: |
+          npx --yes create-payload-app@3.97.0 -n site -t blank --db sqlite --db-accept-recommended --use-npm --no-deps --no-git --no-agent || npx --yes create-payload-app@3.97.0 -n site -t blank --db sqlite --db-accept-recommended --use-npm --no-deps
+          cd site
+          npm install --no-audit --no-fund
+          npm install --no-audit --no-fund "$RUNNER_TEMP"/automatio-ai-payload-plugin-automatio-*.tgz
+          cp ../payload/e2e/payload.config.ts src/payload.config.ts
+          node -p "'Payload ' + require('./node_modules/payload/package.json').version"
+          export AUTOMATIO_API_KEY=made-up-key PAYLOAD_SECRET=test-secret DATABASE_URL=file:./test.db DATABASE_URI=file:./test.db
+          npx payload generate:importmap
+          NODE_OPTIONS="--import $GITHUB_WORKSPACE/payload/e2e/stand-in.mjs" nohup npx next dev > "$RUNNER_TEMP/server.log" 2>&1 &
+          for i in $(seq 60); do curl -s -o /dev/null http://localhost:3000/admin && break; sleep 2; done
+      - name: Use it in the admin
+        run: |
+          mkdir e2e && cp payload/e2e/run.mjs e2e/ && cd e2e
+          npm init -y > /dev/null && npm i playwright && npx playwright install --with-deps chromium-headless-shell
+          node run.mjs
+      - if: failure()
+        run: tail -80 "$RUNNER_TEMP/server.log"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: picture, path: e2e/payload-panel.png }
