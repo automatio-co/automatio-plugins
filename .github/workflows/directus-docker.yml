@@ -1,0 +1,29 @@
+name: Directus, the Docker install from our docs
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Build the image as the guide says
+        run: |
+          cat > Dockerfile <<'EOF'
+          FROM node:26-alpine AS build
+          WORKDIR /extension-build
+          RUN npm init -y && npm install @automatio-ai/directus-extension-automatio
+
+          FROM directus/directus:12.8.0
+          COPY --from=build /extension-build/node_modules/@automatio-ai/directus-extension-automatio /directus/extensions/automatio
+          EOF
+          docker build -t guide .
+      - name: Directus loads the operation
+        run: |
+          PASSWORD=$(openssl rand -hex 16)
+          docker run -d --name d -p 8055:8055 -e SECRET=$(openssl rand -hex 16) -e ADMIN_EMAIL=admin@example.com -e ADMIN_PASSWORD=$PASSWORD -e DB_CLIENT=sqlite3 -e DB_FILENAME=/directus/database/data.db guide
+          for i in $(seq 60); do curl -sf localhost:8055/server/ping && break; sleep 3; done
+          TOKEN=$(curl -s localhost:8055/auth/login -H 'content-type: application/json' -d "{\"email\":\"admin@example.com\",\"password\":\"$PASSWORD\"}" | jq -r .data.access_token)
+          curl -s localhost:8055/extensions -H "authorization: Bearer $TOKEN" | tee extensions.json
+          jq -e '.data[] | select(.schema.name == "@automatio-ai/directus-extension-automatio" and .meta.enabled and .schema.type == "operation")' extensions.json
+      - if: failure()
+        run: docker logs d | tail -50
