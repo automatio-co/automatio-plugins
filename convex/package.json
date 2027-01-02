@@ -1,11 +1,11 @@
 {
   "name": "@automatio-ai/convex",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Automatio for Convex: hand a goal in plain words to an agent that works on the web, and read its progress and result as a live query.",
   "keywords": ["convex", "component", "ai", "agent", "research", "web-search", "automatio"],
   "license": "MIT",
   "author": "Automatio <support@automatio.ai> (https://automatio.ai)",
-  "homepage": "https://github.com/automatio-co/automatio-plugins/tree/main/convex#readme",
+  "homepage": "https://automatio.ai/docs/integrations/plugins",
   "repository": { "type": "git", "url": "git+https://github.com/automatio-co/automatio-plugins.git", "directory": "convex" },
   "bugs": "https://github.com/automatio-co/automatio-plugins/issues",
   "type": "module",

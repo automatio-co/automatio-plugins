@@ -1,11 +1,11 @@
 {
   "name": "@automatio-ai/payload-plugin-automatio",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Automatio for Payload CMS: an agent looks things up on the web and drafts text for a document's fields, from the admin sidebar.",
   "keywords": ["payload", "payloadcms", "payload-plugin", "ai", "agent", "research", "content", "automatio"],
   "license": "MIT",
   "author": "Automatio <support@automatio.ai> (https://automatio.ai)",
-  "homepage": "https://github.com/automatio-co/automatio-plugins/tree/main/payload#readme",
+  "homepage": "https://automatio.ai/docs/integrations/plugins",
   "repository": { "type": "git", "url": "git+https://github.com/automatio-co/automatio-plugins.git", "directory": "payload" },
   "bugs": "https://github.com/automatio-co/automatio-plugins/issues",
   "type": "module",
