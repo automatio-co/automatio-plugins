@@ -7,7 +7,7 @@ It has no dependencies and works on Appwrite Cloud and on a self-hosted Appwrite
 ## Set it up
 
 1. Create an [API key](https://automatio.ai/integrations?tab=api-keys) and tick "Agent runs". An account starts with 1,000 free credits, no card. Give the key a credit limit: every new row spends credits.
-2. In the Appwrite Console open Functions, Create function, Manual, and upload [`appwrite-automatio.tar.gz`](https://github.com/automatio-co/automatio-plugins/releases/download/appwrite-1.0.0/appwrite-automatio.tar.gz). Choose the runtime Node.js 22 and the entrypoint `src/main.js`. To deploy from Git instead, copy this folder into your repository.
+2. In the Appwrite Console open Functions, Create function, Manual, and upload [`appwrite-automatio.tar.gz`](https://github.com/automatio-co/automatio-plugins/releases/download/appwrite-1.0.1/appwrite-automatio.tar.gz). Choose the runtime Node.js 22 and the entrypoint `src/main.js`. To deploy from Git instead, copy this folder into your repository.
 3. In the settings of the function:
 
 | Setting | Value |
