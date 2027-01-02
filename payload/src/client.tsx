@@ -1,6 +1,7 @@
 "use client"
 import { Button, useConfig, useForm } from "@payloadcms/ui"
 import { type ReactNode, useEffect, useId, useRef, useState } from "react"
+import { askForText, textOnly } from "./answer.js"
 import type { Task } from "./automatio.js"
 import type { Target } from "./targets.js"
 
@@ -66,7 +67,7 @@ export function AutomatioPanel({ targets }: { targets: Target[] }): ReactNode {
       let seen = await call("", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ goal, idempotencyKey: `payload-${crypto.randomUUID()}` }),
+        body: JSON.stringify({ goal: askForText(goal), idempotencyKey: `payload-${crypto.randomUUID()}` }),
         signal,
       })
       while (seen.status === "running") {
@@ -78,7 +79,7 @@ export function AutomatioPanel({ targets }: { targets: Target[] }): ReactNode {
       setTask(seen)
       const problem = problemOf(seen)
       if (problem) setNote(problem)
-      else setAnswer(seen.result)
+      else setAnswer(textOnly(seen.result ?? ""))
     } catch (error) {
       if (!signal.aborted) setNote(error instanceof Error ? error.message : String(error))
     } finally {

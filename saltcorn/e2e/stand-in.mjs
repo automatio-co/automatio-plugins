@@ -10,8 +10,8 @@ globalThis.fetch = async (input, init) => {
     return json(200, { success: true, data: { results: [{ title: `About ${body.query}`, url: "https://example.com/", description: "D" }] } })
   }
   if (init.method === "POST") {
-    if (body.goal !== "Describe the product Tom & Co mug") return json(400, { error: `Unexpected goal: ${body.goal}` })
+    if (!body.goal.startsWith("Describe the product Tom & Co mug\n\n")) return json(400, { error: `Unexpected goal: ${body.goal}` })
     return json(202, { jobId: "job-1", status: "running", creditsSpent: 0 })
   }
-  return json(200, { jobId: "job-1", status: "completed", result: "A mug for tests.", creditsSpent: 7 })
+  return json(200, { jobId: "job-1", status: "completed", result: "I have the facts. Here is the text:\n\n=== TEXT ===\n\nA mug for tests.", creditsSpent: 7 })
 }

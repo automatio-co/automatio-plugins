@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect, useRef, useState } from "react"
+import { askForText, textOnly } from "./answer.ts"
 import { ApiError, type Found, readPage, SITE, search, type Task } from "./api.ts"
 import { problemOf } from "./problem.ts"
 import { watchTask } from "./watch.ts"
@@ -83,7 +84,7 @@ export function Panel({ apiKey, targets, read, write, storageKey, afterWrite = "
         setRunning(null)
         const problem = problemOf(ended)
         setNote(problem)
-        if (!problem) setAnswer(ended.result)
+        if (!problem) setAnswer(textOnly(ended.result ?? ""))
       },
       (error: unknown) => {
         if (controller.signal.aborted) return
@@ -111,7 +112,7 @@ export function Panel({ apiKey, targets, read, write, storageKey, afterWrite = "
         .filter(([, value]) => value)
         .map(([label, value]) => `${label}:\n${value}`)
       const next: Running = {
-        goal: attached.length ? `${input}\n\nText from the document this is for:\n\n${attached.join("\n\n")}` : input,
+        goal: askForText(attached.length ? `${input}\n\nText from the document this is for:\n\n${attached.join("\n\n")}` : input),
         idempotencyKey: `panel-${crypto.randomUUID()}`,
         jobId: null,
       }

@@ -22,7 +22,7 @@ await page.context().route("https://automatio.ai/api/v1/**", async route => {
   looks += 1
   return json(200, looks < 2
     ? { jobId: "job-1", status: "running", creditsSpent: 3 }
-    : { jobId: "job-1", status: "completed", result: "A page for examples.", creditsSpent: 7 })
+    : { jobId: "job-1", status: "completed", result: "I have the facts. Here is the text:\n\n=== TEXT ===\n\nA page for examples.", creditsSpent: 7 })
 })
 
 try {

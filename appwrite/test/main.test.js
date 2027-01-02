@@ -30,7 +30,7 @@ test("writes the answer into the column", async () => {
   answers([reply(202, { jobId: "j1", status: "completed", result: "A mug." }), reply(200, {})])
   assert.deepEqual(await run(), { body: { task: "j1" }, status: 200 })
   const [start, save] = calls
-  assert.equal(start.body.goal, "Describe Tom & Co {mug}, price , {other}")
+  assert.ok(start.body.goal.startsWith("Describe Tom & Co {mug}, price , {other}\n\nWrite a line that holds only === TEXT ==="))
   assert.equal(start.headers.authorization, "Bearer made-up-key")
   assert.equal(save.url, "http://appwrite.test/v1/tablesdb/shop/tables/products/rows/r1")
   assert.equal(save.method, "PATCH")

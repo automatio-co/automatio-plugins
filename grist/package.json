@@ -1,6 +1,6 @@
 {
   "name": "automatio-grist-widget",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "A Grist custom widget: an Automatio agent answers a question about the selected row and the answer goes into a column.",
   "license": "MIT",

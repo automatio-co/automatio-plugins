@@ -2,6 +2,7 @@ import type { PanelComponent } from "@strapi/content-manager/strapi-admin"
 import { Box, Button, Checkbox, Field, Flex, SingleSelect, SingleSelectOption, Textarea, Typography } from "@strapi/design-system"
 import { unstable_useContentManagerContext, useFetchClient, useForm, useRBAC } from "@strapi/strapi/admin"
 import { useEffect, useRef, useState } from "react"
+import { askForText, textOnly } from "./answer"
 import { type Target, textTargets } from "./targets"
 
 interface Task {
@@ -60,7 +61,7 @@ function Panel({ targets }: { targets: Target[] }) {
       : instruction.trim()
     try {
       const idempotencyKey = `strapi-${crypto.getRandomValues(new Uint32Array(4)).join("-")}`
-      let seen = (await post<{ task: Task }>("/automatio/tasks", { goal, idempotencyKey })).data.task
+      let seen = (await post<{ task: Task }>("/automatio/tasks", { goal: askForText(goal), idempotencyKey })).data.task
       while (seen.status === "running") {
         signal.throwIfAborted()
         setTask(seen)
@@ -72,7 +73,7 @@ function Panel({ targets }: { targets: Target[] }) {
       setTask(seen)
       const problem = problemOf(seen)
       if (problem) setNote(problem)
-      else setAnswer(seen.result)
+      else setAnswer(textOnly(seen.result ?? ""))
     } catch (error) {
       if (!signal.aborted) setNote(wordsOf(error))
     } finally {

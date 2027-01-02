@@ -53,7 +53,7 @@ test("a trigger returns at once; the answer is written later and starts no trigg
   const products = table()
   await action.run({ row: { id: 7, name: "Tom & Co" }, table: products, configuration })
   assert.deepEqual(products.updates, [])
-  assert.equal(sent[0]?.goal, "Look up Tom & Co")
+  assert.match(String(sent[0]?.goal), /^Look up Tom & Co\n\n/)
   await pass(12_000)
   assert.deepEqual(products.updates, [[{ description: "A mug." }, 7, undefined, true]])
   assert.deepEqual(tenants, ["public"])

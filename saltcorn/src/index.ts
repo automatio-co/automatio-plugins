@@ -4,6 +4,7 @@ import Crash from "@saltcorn/data/models/crash"
 import Form from "@saltcorn/data/models/form"
 import Workflow from "@saltcorn/data/models/workflow"
 import { interpolate } from "@saltcorn/data/utils"
+import { askForText, textOnly } from "./answer"
 import { AutomatioClient, AutomatioError, type Task } from "./client"
 
 interface Settings {
@@ -40,7 +41,7 @@ async function answerOf(client: AutomatioClient, task: Task, minutes: number): P
     await new Promise(resolve => setTimeout(resolve, POLL_MS))
     seen = await client.getTask(task.id)
   }
-  if (seen.status === "completed" && seen.result && !seen.withheld) return seen.result
+  if (seen.status === "completed" && seen.result && !seen.withheld) return textOnly(seen.result)
   const reason =
     seen.status === "awaiting_input" ? "has a question; answer it in Automatio"
     : seen.withheld ? "is done, but Automatio does not hand its answer to this key"
@@ -82,7 +83,7 @@ const task = (settings?: Settings) => ({
     // "{{! x }}" is Saltcorn's form without HTML escapes: the goal is plain text.
     const goal = interpolate(configuration.goal.replace(/\{\{(?![!=])/g, "{{!"), row, user).trim()
     const minutes = Number(configuration.wait_minutes) || WAIT_MINUTES
-    const started = await client.startTask(goal, `saltcorn-${randomUUID()}`)
+    const started = await client.startTask(askForText(goal), `saltcorn-${randomUUID()}`)
     if (mode === "workflow") return { [configuration.answer_field]: await answerOf(client, started, minutes) }
     if (!table) return
     // Saltcorn waits for a trigger before it answers the person who saved the row, so the answer is fetched after that,

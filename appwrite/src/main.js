@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto"
+import { askForText, textOnly } from "./answer.js"
 import { answerOf, startTask } from "./automatio.js"
 
 // Appwrite stops a function after 15 minutes at the latest.
@@ -16,9 +17,9 @@ export default async ({ req, res, log }) => {
   // {name} is the value of the column "name".
   const text = goal.replace(/\{([^{}\s]+)\}/g, (whole, name) => (name in row ? String(row[name] ?? "") : whole))
   const once = createHash("sha256").update([$databaseId, $tableId, $id, row.$createdAt].join("/")).digest("hex")
-  const task = await startTask(apiKey, text, `appwrite-${once}`)
+  const task = await startTask(apiKey, askForText(text), `appwrite-${once}`)
   log(`Started task ${task.id}`)
-  const answer = await answerOf(apiKey, task, { minutes: MINUTES })
+  const answer = textOnly(await answerOf(apiKey, task, { minutes: MINUTES }))
 
   const path = [$databaseId, "tables", $tableId, "rows", $id].map(encodeURIComponent).join("/")
   const saved = await fetch(`${process.env.APPWRITE_FUNCTION_API_ENDPOINT}/tablesdb/${path}`, {

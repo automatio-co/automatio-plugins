@@ -1,6 +1,6 @@
 {
   "name": "appwrite-automatio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Automatio for Appwrite: a function that gives every new row an answer from an AI agent.",
   "license": "MIT",

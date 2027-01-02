@@ -1,6 +1,6 @@
 {
   "name": "sanity-plugin-automatio",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Automatio for Sanity Studio: an agent looks things up on the web and drafts text for a document's fields.",
   "keywords": [
     "sanity",

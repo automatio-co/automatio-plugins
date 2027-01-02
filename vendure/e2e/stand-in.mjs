@@ -14,5 +14,5 @@ globalThis.fetch = async (input, init) => {
   looks += 1
   return json(200, looks < 2
     ? { jobId: "job-1", status: "running", creditsSpent: 3 }
-    : { jobId: "job-1", status: "completed", result: "A laptop <b>for</b> tests.", creditsSpent: 7 })
+    : { jobId: "job-1", status: "completed", result: "I have the facts. Here is the text:\n\n=== TEXT ===\n\nA laptop <b>for</b> tests.", creditsSpent: 7 })
 }

@@ -1,6 +1,6 @@
 {
   "name": "saltcorn-automatio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Automatio for Saltcorn: an AI agent looks things up on the web and writes the answer into a field of a row.",
   "keywords": ["saltcorn", "saltcorn-plugin", "ai", "agent", "research", "web-search", "automatio"],
   "license": "MIT",

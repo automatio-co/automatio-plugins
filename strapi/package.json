@@ -1,6 +1,6 @@
 {
   "name": "strapi-plugin-automatio",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Automatio for Strapi: an agent looks things up on the web and drafts text for an entry's fields, from a panel in the edit view.",
   "keywords": ["strapi", "strapi-plugin", "strapi5", "plugin", "ai", "agent", "research", "content", "automatio"],
   "license": "MIT",

@@ -1,6 +1,6 @@
 {
   "name": "@automatio-ai/payload-plugin-automatio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Automatio for Payload CMS: an agent looks things up on the web and drafts text for a document's fields, from the admin sidebar.",
   "keywords": ["payload", "payloadcms", "payload-plugin", "ai", "agent", "research", "content", "automatio"],
   "license": "MIT",

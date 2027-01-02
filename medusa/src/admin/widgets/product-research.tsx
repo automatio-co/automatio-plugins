@@ -2,6 +2,7 @@ import { defineWidgetConfig } from "@medusajs/admin-sdk"
 import type { AdminProduct, DetailWidgetProps } from "@medusajs/framework/types"
 import { Button, Container, Heading, Label, Text, Textarea, toast } from "@medusajs/ui"
 import { useEffect, useRef, useState } from "react"
+import { askForText, textOnly } from "../lib/answer"
 import { sdk } from "../lib/sdk"
 
 interface Task {
@@ -33,7 +34,7 @@ function goalFor(instruction: string, product: AdminProduct): string {
     ["Material", product.material],
     ["Codes", product.variants?.flatMap(v => [v.sku, v.ean, v.upc]).filter(Boolean).slice(0, 10).join(", ")],
   ].filter(([, value]) => value)
-  return `${instruction.trim()}\n\nThe product:\n${facts.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nAnswer with the finished text only.`
+  return askForText(`${instruction.trim()}\n\nThe product:\n${facts.map(([k, v]) => `${k}: ${v}`).join("\n")}`)
 }
 
 const ProductResearch = ({ data: product }: DetailWidgetProps<AdminProduct>) => {
@@ -69,7 +70,7 @@ const ProductResearch = ({ data: product }: DetailWidgetProps<AdminProduct>) => 
       setTask(seen)
       const found = problemOf(seen)
       if (found) setProblem(found)
-      else setText(seen.result)
+      else setText(textOnly(seen.result ?? ""))
     } catch (error) {
       if (!signal.aborted) setProblem(error instanceof Error ? error.message : String(error))
     } finally {

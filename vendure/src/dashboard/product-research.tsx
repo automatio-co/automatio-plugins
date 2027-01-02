@@ -1,5 +1,6 @@
 import { api, Button, Label, type PageContextValue, Textarea, useUserSettings } from "@vendure/dashboard"
 import { useEffect, useRef, useState } from "react"
+import { askForText, textOnly } from "./answer"
 
 interface Task {
   id: string
@@ -65,7 +66,7 @@ export function ProductResearch({ context }: { context: PageContextValue }) {
     setNote(null)
     const { name, description } = words()
     const facts = [`Name: ${name || context.entity?.name}`, toText(description) && `Description now: ${toText(description)}`]
-    const goal = `${instruction.trim()}\n\nThe product:\n${facts.filter(Boolean).join("\n")}`
+    const goal = askForText(`${instruction.trim()}\n\nThe product:\n${facts.filter(Boolean).join("\n")}`)
     const idempotencyKey = `vendure-${crypto.getRandomValues(new Uint32Array(4)).join("-")}`
     try {
       let seen: Task = ((await api.mutate(START, { goal, idempotencyKey })) as { startAutomatioTask: Task }).startAutomatioTask
@@ -80,7 +81,7 @@ export function ProductResearch({ context }: { context: PageContextValue }) {
       setTask(seen)
       const problem = problemOf(seen)
       if (problem) setNote(problem)
-      else setAnswer(seen.result)
+      else setAnswer(textOnly(seen.result ?? ""))
     } catch (error) {
       if (!signal.aborted) setNote(error instanceof Error ? error.message : String(error))
     } finally {

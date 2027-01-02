@@ -1,3 +1,4 @@
+import { textOnly } from "../../panel/src/answer.ts"
 import { checkKey, SITE } from "../../panel/src/api.ts"
 import { problemOf } from "../../panel/src/problem.ts"
 import { watchTask } from "../../panel/src/watch.ts"
@@ -123,7 +124,7 @@ run.addEventListener("click", async () => {
     const problem = problemOf(task)
     if (problem) say(problem, task.jobId)
     else {
-      await grist.getTable().update({ id: target.id, fields: { [target.column]: task.result } })
+      await grist.getTable().update({ id: target.id, fields: { [target.column]: textOnly(task.result ?? "") } })
       say(`Row ${target.id} is filled. ${task.creditsSpent} credits. Check the facts.`, task.jobId)
     }
   } catch (error) {
